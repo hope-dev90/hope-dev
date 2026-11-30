@@ -176,7 +176,7 @@ export default function Certifications() {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-60px" });
 
-  const featuredIds = [10, 15, 16, 1];
+  const featuredIds = [10, 25, 15, 16, 1];
   const featured = featuredIds
     .map((id) => realCertificates.find((c) => c.id === id))
     .filter(Boolean);

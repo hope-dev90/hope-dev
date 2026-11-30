@@ -376,6 +376,18 @@ export const realCertificates = [
     preview: "/certificates/newCert.png",
     verify: "https://attesta.upanzi.net/c/01a2132d-b4e4-72f2-946a-2827f141057c",
   },
+  {
+    id: 25,
+    name: "NASA Space Apps Challenge 2026 — Participant",
+    issuer: "NASA",
+    date: "2026",
+    category: "Achievement",
+    highlight: true,
+    desc: "Participated in the NASA Space Apps Challenge 2026, a global hackathon where teams solve real-world problems using NASA's open data and space science.",
+    file: "/certificates/NASA Space Apps Challenge.pdf",
+    type: "pdf",
+    preview: "/certificates/certificate_heartutuje_2026__n_a_s_a__space__apps__challenge.png",
+  },
 ];
 
 export const navLinks = [
@@ -620,6 +632,12 @@ export const cvInterests = [
 ];
 
 export const cvAchievements = [
+  {
+    title: "NASA Space Apps Challenge — Participant",
+    desc: "Participated in the NASA Space Apps Challenge 2026, a global hackathon tackling real-world space science problems using NASA's open data.",
+    icon: "trophy",
+    color: "bg-blue-100 text-blue-700",
+  },
   {
     title: "Technovation Girls — Semifinalist",
     desc: "HerIngress app reached the semifinal round of Technovation, a global tech competition for young women innovators.",
