@@ -71,19 +71,8 @@ function CertModal({ cert, onClose }) {
   );
 }
 
-// ── Category accent colours ───────────────────────────────────────────────────
-const categoryAccent = {
-  "Achievement":       "text-amber-600 bg-amber-50",
-  "AI & Tech":         "text-violet-600 bg-violet-50",
-  "Cybersecurity":     "text-sky-700 bg-sky-50",
-  "CTF / Competition": "text-orange-600 bg-orange-50",
-  "Professional":      "text-emerald-700 bg-emerald-50",
-  "Academic":          "text-navy/70 bg-navy/5",
-};
-
 // ── Card ──────────────────────────────────────────────────────────────────────
 function CertificateCard({ cert, onOpen, index }) {
-  const accent = categoryAccent[cert.category] ?? "text-navy/60 bg-navy/5";
   return (
     <motion.button
       type="button"
@@ -138,17 +127,6 @@ function CertificateCard({ cert, onOpen, index }) {
 
       {/* ── Info ── */}
       <div className="flex flex-1 flex-col px-7 py-6">
-        <div className="flex items-center gap-2 mb-4">
-          <span className={`rounded-full px-3 py-1 text-[11px] font-bold uppercase tracking-wider ${accent}`}>
-            {cert.category}
-          </span>
-          {cert.highlight && (
-            <span className="rounded-full bg-orange/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-orange">
-              Featured
-            </span>
-          )}
-        </div>
-
         <h3 className="text-lg font-extrabold leading-snug text-navy line-clamp-2 mb-3">
           {cert.name}
         </h3>
