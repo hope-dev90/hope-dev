@@ -38,16 +38,58 @@ body {
 /* ── Print / PDF styles for CV page ── */
 @media print {
   @page {
-    margin: 1cm;
+    margin: 0;
     size: A4;
   }
 
   body {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
+    background: white !important;
   }
 
   .print\:hidden {
     display: none !important;
+  }
+
+  /* Full-width sheet, no outer padding */
+  body > #root {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Remove grey page wrapper */
+  .bg-gray-200 {
+    background: white !important;
+  }
+
+  /* Make sidebar background print correctly */
+  [style*="background-color: rgb(249, 249, 249)"],
+  [style*="background-color:#f9f9f9"] {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Make section header banners print correctly */
+  [style*="background-color: rgb(17, 24, 39)"],
+  [style*="background-color:#111827"] {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Make links clickable/visible when saved as PDF */
+  a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+
+  /* Show href URLs next to external links */
+  a[href^="http"]::after,
+  a[href^="mailto"]::after,
+  a[href^="tel"]::after {
+    content: " (" attr(href) ")";
+    font-size: 8px;
+    color: #555 !important;
+    word-break: break-all;
   }
 }

@@ -610,24 +610,28 @@ export const cvProjects = [
 
 export const cvInterests = [
   {
+    title: "Chess",
+    desc: "Enjoy playing chess regularly — it sharpens strategic thinking and problem-solving skills that translate directly into software architecture decisions.",
+  },
+  {
+    title: "Fashion & Modeling",
+    desc: "Follow fashion collections, runway shows, and MSA videos. Interested in the intersection of creativity, branding, and personal style.",
+  },
+  {
+    title: "Business & Finance",
+    desc: "Passionate about entrepreneurship, money management, and business strategy. Enjoy learning about startups, investment, and how great businesses are built.",
+  },
+  {
+    title: "Exploring New Things",
+    desc: "Constantly curious — whether it's a new technology, culture, language, or field of knowledge. Love stepping outside comfort zones and discovering what's next.",
+  },
+  {
     title: "Traditional Singing",
-    desc: "Active in traditional singing, with an interest in preserving Rwandan culture and sharing it with others.",
-    icon: "🎵",
+    desc: "Active in traditional singing with an interest in preserving Rwandan culture and sharing it with others.",
   },
   {
     title: "Public Speaking & Leadership",
     desc: "Enjoy collaborating with others, sharing ideas, and taking initiative in team activities.",
-    icon: "🎤",
-  },
-  {
-    title: "Fashion & Modeling",
-    desc: "Interested in fashion, modeling, and runway content; enjoy following models and watching MSA videos.",
-    icon: "✨",
-  },
-  {
-    title: "Travel & Cultural Exploration",
-    desc: "Interested in visiting colder countries and experiencing different cultures and environments.",
-    icon: "✈️",
   },
 ];
 
