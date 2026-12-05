@@ -637,6 +637,24 @@ export const cvInterests = [
 
 export const cvAchievements = [
   {
+    title: "Best Project — Brainiacs Exhibition 2026",
+    desc: "Won Best Project at the 2026 Brainiacs Exhibition at Rwanda Coding Academy, recognising outstanding innovation and technical execution.",
+    icon: "trophy",
+    color: "bg-amber-100 text-amber-600",
+  },
+  {
+    title: "2nd Place — PicoCTF 2026",
+    desc: "Placed 2nd in PicoCTF 2026, a competitive cybersecurity Capture The Flag competition, demonstrating strong offensive security and problem-solving skills.",
+    icon: "trophy",
+    color: "bg-red-100 text-red-700",
+  },
+  {
+    title: "Ideation & Prototyping Workshop 2026",
+    desc: "Participated in the Ideation & Prototyping Workshop 2026 at Rwanda Coding Academy, developing skills in product design, rapid prototyping, and innovation methodologies.",
+    icon: "award",
+    color: "bg-sky-100 text-sky-600",
+  },
+  {
     title: "NASA Space Apps Challenge — Participant",
     desc: "Participated in the NASA Space Apps Challenge 2026, a global hackathon tackling real-world space science problems using NASA's open data.",
     icon: "trophy",
