@@ -15,29 +15,31 @@ import {
   FiInfo, FiCode, FiHeart,
 } from "react-icons/fi";
 
-// ── Palette ───────────────────────────────────────────────────────────────────
-const ACCENT   = "#111827"; // near-black header banners
-const ACCENT2  = "#374151"; // slightly lighter for sub-accents
-const RED      = "#7a0a0d"; // kept for links / hover
+// ── Palette — matches Hero section ───────────────────────────────────────────
+const MAROON   = "#7a0a0d";
+const MAROON_D = "#5e070a";
+const INK      = "#1f2233";
+const BG       = "#faf7f4";
+const SIDEBAR  = "#f3eeeb";
 
-// ── Section header — the banner style from the template ───────────────────────
+// ── Section banner header (right column) ─────────────────────────────────────
 function SectionHeader({ children }) {
   return (
     <div
-      className="flex items-center gap-2 px-3 py-2 mb-4 text-white text-xs font-bold uppercase tracking-[0.14em] print:mb-3"
-      style={{ backgroundColor: ACCENT }}
+      className="flex items-center gap-2 px-4 py-2.5 mb-5 text-white text-xs font-black uppercase tracking-[0.16em]"
+      style={{ backgroundColor: INK }}
     >
       {children}
     </div>
   );
 }
 
-// ── Sidebar section header (same style, slightly narrower) ────────────────────
+// ── Sidebar section header ────────────────────────────────────────────────────
 function SideHeader({ children }) {
   return (
     <div
-      className="flex items-center gap-2 px-3 py-2 mb-4 text-white text-xs font-bold uppercase tracking-[0.14em]"
-      style={{ backgroundColor: ACCENT }}
+      className="flex items-center gap-2 px-4 py-2.5 mb-4 text-white text-xs font-black uppercase tracking-[0.16em]"
+      style={{ backgroundColor: MAROON }}
     >
       {children}
     </div>
@@ -48,8 +50,8 @@ function SideHeader({ children }) {
 function Dot() {
   return (
     <span
-      className="mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full border-2 border-white ring-1"
-      style={{ backgroundColor: ACCENT, ringColor: ACCENT }}
+      className="mt-2 h-3 w-3 shrink-0 rounded-full border-2 border-white"
+      style={{ backgroundColor: MAROON, boxShadow: `0 0 0 1.5px ${MAROON}` }}
     />
   );
 }
@@ -77,7 +79,7 @@ function CertModal({ cert, onClose }) {
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 text-sm font-semibold border rounded-full px-4 py-1.5 transition-colors"
-              style={{ color: RED, borderColor: RED }}
+              style={{ color: MAROON, borderColor: MAROON }}
             >
               <FiExternalLink size={13} /> Open
             </a>
@@ -109,25 +111,24 @@ export default function CV() {
   const [activeCert, setActiveCert] = useState(null);
 
   return (
-    <div className="min-h-screen bg-gray-200 print:bg-white" style={{ fontFamily: "'Arial', 'Helvetica', sans-serif" }}>
+    <div className="min-h-screen print:bg-white" style={{ backgroundColor: BG, fontFamily: "'Arial', 'Helvetica', sans-serif" }}>
 
       {/* ── Top bar (screen only) ── */}
-      <div className="bg-white border-b border-black/10 print:hidden">
+      <div className="border-b border-black/10 bg-white print:hidden">
         <div className="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
-          <a
-            href="/"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-black/50 hover:text-black transition-colors"
-          >
+          <a href="/" className="inline-flex items-center gap-2 text-sm font-bold hover:text-black transition-colors" style={{ color: INK }}>
             <FiArrowLeft size={15} /> Back to Portfolio
           </a>
           <div className="flex items-center gap-3">
             <span className="text-xs text-black/40 hidden sm:block">
-              Use <kbd className="px-1.5 py-0.5 rounded bg-black/8 font-mono text-[11px]">Ctrl+P</kbd> → Save as PDF to download
+              Use <kbd className="px-1.5 py-0.5 rounded bg-black/8 font-mono text-[11px]">Ctrl+P</kbd> → Save as PDF
             </span>
             <button
               onClick={() => window.print()}
-              className="inline-flex items-center gap-2 text-white text-sm font-semibold px-5 py-2 rounded-full transition-colors"
-              style={{ backgroundColor: ACCENT }}
+              className="inline-flex items-center gap-2 text-white text-sm font-bold px-5 py-2 rounded-full transition-colors"
+              style={{ backgroundColor: MAROON }}
+              onMouseEnter={e => e.currentTarget.style.backgroundColor = MAROON_D}
+              onMouseLeave={e => e.currentTarget.style.backgroundColor = MAROON}
             >
               <FiPrinter size={14} /> Save as PDF
             </button>
@@ -137,109 +138,93 @@ export default function CV() {
 
       {/* ── CV Sheet ── */}
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10 print:py-0 print:px-0 print:max-w-none">
-        <div className="bg-white shadow print:shadow-none flex flex-col lg:flex-row min-h-[1100px] print:min-h-0">
+        <div className="bg-white shadow-md print:shadow-none flex flex-col lg:flex-row min-h-[1100px] print:min-h-0">
 
           {/* ══════════════ LEFT SIDEBAR ══════════════ */}
           <div
-            className="w-full lg:w-[260px] shrink-0 flex flex-col pt-8 print:pt-6"
-            style={{ backgroundColor: "#f9f9f9", borderRight: "1px solid #e5e7eb" }}
+            className="w-full lg:w-[270px] shrink-0 flex flex-col pt-8 print:pt-6"
+            style={{ backgroundColor: SIDEBAR, borderRight: `3px solid ${MAROON}` }}
           >
             {/* Photo + name */}
-            <div className="flex flex-col items-center px-6 pb-6 border-b border-black/10">
+            <div className="flex flex-col items-center px-6 pb-7 border-b-2" style={{ borderColor: `${MAROON}40` }}>
               <img
                 src="/pof.png"
                 alt="Hope Mutimutuje"
-                className="w-28 h-28 rounded-full object-cover object-top border-4 border-white shadow-md"
+                className="w-32 h-32 rounded-full object-cover object-top border-4 border-white shadow-lg"
+                style={{ boxShadow: `0 0 0 3px ${MAROON}` }}
               />
-              <h1 className="mt-4 text-lg font-black text-center tracking-tight leading-tight" style={{ color: ACCENT }}>
-                {profile.name.toUpperCase()}
+              <h1 className="mt-5 text-xl font-black text-center tracking-tight leading-tight uppercase" style={{ color: INK }}>
+                {profile.name}
               </h1>
-              <p className="text-sm font-semibold mt-1 text-center" style={{ color: ACCENT2 }}>
+              <p className="text-sm font-black mt-1 text-center uppercase tracking-widest" style={{ color: MAROON }}>
                 {profile.role}
               </p>
             </div>
 
             {/* CONTACTS */}
-            <div className="px-0 pt-5">
-              <SideHeader>
-                <FiMail size={12} /> Contacts
-              </SideHeader>
-              <div className="flex flex-col gap-2.5 px-4 pb-5 text-[12px] text-black/70">
-                <a href={`mailto:${profile.email}`} className="flex items-start gap-2 hover:text-black break-all print:text-black">
-                  <FiMail size={12} className="shrink-0 mt-0.5" /> {profile.email}
+            <div className="pt-5">
+              <SideHeader><FiMail size={12} /> Contacts</SideHeader>
+              <div className="flex flex-col gap-3 px-4 pb-6 text-[13px] font-semibold" style={{ color: INK }}>
+                <a href={`mailto:${profile.email}`} className="flex items-start gap-2 break-all hover:opacity-70 print:text-black">
+                  <FiMail size={13} className="shrink-0 mt-0.5" style={{ color: MAROON }} /> {profile.email}
                 </a>
-                <a href={`tel:${profile.phone}`} className="flex items-center gap-2 hover:text-black print:text-black">
-                  <FiPhone size={12} className="shrink-0" /> {profile.phone}
+                <a href={`tel:${profile.phone}`} className="flex items-center gap-2 hover:opacity-70 print:text-black">
+                  <FiPhone size={13} className="shrink-0" style={{ color: MAROON }} /> {profile.phone}
                 </a>
                 <span className="flex items-center gap-2">
-                  <FiMapPin size={12} className="shrink-0" /> {profile.location}
+                  <FiMapPin size={13} className="shrink-0" style={{ color: MAROON }} /> {profile.location}
                 </span>
-                <a
-                  href="https://github.com/hope-dev90"
-                  target="_blank" rel="noopener noreferrer"
-                  className="flex items-center gap-2 hover:text-black print:text-black"
-                >
-                  <FiGithub size={12} className="shrink-0" /> github.com/hope-dev90
+                <a href="https://github.com/hope-dev90" target="_blank" rel="noopener noreferrer"
+                  className="flex items-center gap-2 hover:opacity-70 print:text-black">
+                  <FiGithub size={13} className="shrink-0" style={{ color: MAROON }} /> github.com/hope-dev90
                 </a>
-                <a
-                  href="https://www.linkedin.com/in/mutimutujehope"
-                  target="_blank" rel="noopener noreferrer"
-                  className="flex items-center gap-2 hover:text-black print:text-black"
-                >
-                  <FiLinkedin size={12} className="shrink-0" /> linkedin.com/in/mutimutujehope
+                <a href="https://www.linkedin.com/in/mutimutujehope" target="_blank" rel="noopener noreferrer"
+                  className="flex items-center gap-2 hover:opacity-70 print:text-black">
+                  <FiLinkedin size={13} className="shrink-0" style={{ color: MAROON }} /> linkedin.com/in/mutimutujehope
                 </a>
-                <a
-                  href="https://hope-dev.vercel.app"
-                  target="_blank" rel="noopener noreferrer"
-                  className="flex items-center gap-2 hover:text-black print:text-black"
-                >
-                  <FiGlobe size={12} className="shrink-0" /> hope-dev.vercel.app
+                <a href="https://hope-dev.vercel.app" target="_blank" rel="noopener noreferrer"
+                  className="flex items-center gap-2 hover:opacity-70 print:text-black">
+                  <FiGlobe size={13} className="shrink-0" style={{ color: MAROON }} /> hope-dev.vercel.app
                 </a>
               </div>
             </div>
 
             {/* OBJECTIVE */}
             <div>
-              <SideHeader>
-                <FiInfo size={12} /> Objective
-              </SideHeader>
-              <p className="px-4 pb-5 text-[12px] text-black/70 leading-relaxed">
-                To apply my backend development skills and cybersecurity knowledge to build
-                robust, secure, and scalable systems — while continuously growing as a developer,
-                problem-solver, and entrepreneur who creates real impact.
+              <SideHeader><FiInfo size={12} /> Objective</SideHeader>
+              <p className="px-4 pb-6 text-[13px] font-semibold leading-relaxed" style={{ color: INK }}>
+                To apply my backend development and cybersecurity knowledge to build robust, secure,
+                and scalable systems — while growing as a developer, problem-solver, and entrepreneur
+                who creates real-world impact.
               </p>
             </div>
 
             {/* SKILLS */}
             <div>
-              <SideHeader>
-                <FiCode size={12} /> Skills
-              </SideHeader>
-              <div className="px-4 pb-5 text-[12px] text-black/70 leading-relaxed flex flex-col gap-1.5">
-                <div><span className="font-bold text-black">Backend:</span> Java, Spring Boot, Node.js, NestJS, Express.js</div>
-                <div><span className="font-bold text-black">Frontend:</span> React, TypeScript, HTML, CSS</div>
-                <div><span className="font-bold text-black">Databases:</span> PostgreSQL, MongoDB, MySQL</div>
-                <div><span className="font-bold text-black">DevOps:</span> Docker, Kubernetes, CI/CD, Linux</div>
-                <div><span className="font-bold text-black">CMS:</span> TYPO3, PHP</div>
-                <div><span className="font-bold text-black">Security:</span> Ethical Hacking, KQL, Threat Analysis, CTF</div>
-                <div><span className="font-bold text-black">Other:</span> Git, REST APIs, Microservices, Networking</div>
+              <SideHeader><FiCode size={12} /> Skills</SideHeader>
+              <div className="px-4 pb-6 text-[13px] font-semibold leading-relaxed flex flex-col gap-2" style={{ color: INK }}>
+                <div><span className="font-black" style={{ color: MAROON }}>Backend:</span> Java, Spring Boot, Node.js, NestJS, Express.js</div>
+                <div><span className="font-black" style={{ color: MAROON }}>Frontend:</span> React, TypeScript, HTML, CSS</div>
+                <div><span className="font-black" style={{ color: MAROON }}>Databases:</span> PostgreSQL, MongoDB, MySQL</div>
+                <div><span className="font-black" style={{ color: MAROON }}>DevOps:</span> Docker, Kubernetes, CI/CD, Linux</div>
+                <div><span className="font-black" style={{ color: MAROON }}>CMS:</span> TYPO3, PHP</div>
+                <div><span className="font-black" style={{ color: MAROON }}>Security:</span> Ethical Hacking, KQL, Threat Analysis, CTF</div>
+                <div><span className="font-black" style={{ color: MAROON }}>Other:</span> Git, REST APIs, Microservices, Networking</div>
               </div>
             </div>
 
             {/* LANGUAGES */}
             <div>
-              <SideHeader>
-                <FiGlobe size={12} /> Languages
-              </SideHeader>
-              <div className="px-4 pb-5 text-[12px] text-black/70 flex flex-col gap-1.5">
+              <SideHeader><FiGlobe size={12} /> Languages</SideHeader>
+              <div className="px-4 pb-6 text-[13px] font-semibold flex flex-col gap-2" style={{ color: INK }}>
                 {[
                   { lang: "English",     level: "Fluent" },
                   { lang: "Kinyarwanda", level: "Native" },
                   { lang: "French",      level: "Intermediate" },
                 ].map(({ lang, level }) => (
                   <div key={lang} className="flex items-center justify-between">
-                    <span className="font-semibold text-black">{lang}</span>
-                    <span className="text-black/50">{level}</span>
+                    <span className="font-black">{lang}</span>
+                    <span className="text-[12px]" style={{ color: MAROON }}>{level}</span>
                   </div>
                 ))}
               </div>
@@ -247,14 +232,15 @@ export default function CV() {
 
             {/* INTERESTS */}
             <div>
-              <SideHeader>
-                <FiHeart size={12} /> Interests
-              </SideHeader>
-              <ul className="px-4 pb-6 text-[12px] text-black/70 flex flex-col gap-1">
+              <SideHeader><FiHeart size={12} /> Interests</SideHeader>
+              <ul className="px-4 pb-8 text-[13px] font-semibold flex flex-col gap-2" style={{ color: INK }}>
                 {cvInterests.map((item) => (
-                  <li key={item.title} className="flex items-start gap-1.5">
-                    <span className="mt-1 w-1.5 h-1.5 rounded-full bg-black/40 shrink-0" />
-                    <span><span className="font-semibold text-black">{item.title}:</span> {item.desc}</span>
+                  <li key={item.title} className="flex items-start gap-2">
+                    <span className="mt-1.5 w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: MAROON }} />
+                    <span>
+                      <span className="font-black">{item.title}:</span>{" "}
+                      <span style={{ color: `${INK}cc` }}>{item.desc}</span>
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -262,22 +248,22 @@ export default function CV() {
           </div>
 
           {/* ══════════════ RIGHT MAIN ══════════════ */}
-          <div className="flex-1 flex flex-col px-8 py-8 print:px-6 print:py-6 gap-8">
+          <div className="flex-1 flex flex-col px-8 py-8 print:px-6 print:py-6 gap-9" style={{ color: INK }}>
 
             {/* EDUCATION */}
             <section>
               <SectionHeader>Education</SectionHeader>
-              <div className="flex flex-col gap-5">
+              <div className="flex flex-col gap-6">
                 {cvEducation.map((ed) => (
                   <div key={ed.degree} className="flex gap-3">
                     <Dot />
                     <div>
-                      <p className="text-[11px] text-black/45">{ed.period}</p>
-                      <p className="font-bold text-[13px] text-black mt-0.5">{ed.degree}</p>
-                      <p className="text-[12px] mt-0.5" style={{ color: ACCENT2 }}>
-                        <span className="font-semibold">{ed.school}</span> · {ed.location}
+                      <p className="text-[12px] font-bold" style={{ color: MAROON }}>{ed.period}</p>
+                      <p className="font-black text-[15px] mt-0.5" style={{ color: INK }}>{ed.degree}</p>
+                      <p className="text-[13px] font-bold mt-0.5" style={{ color: INK }}>
+                        {ed.school} · <span className="font-semibold opacity-70">{ed.location}</span>
                       </p>
-                      <p className="text-[12px] text-black/55 mt-0.5">{ed.note}</p>
+                      <p className="text-[13px] font-semibold mt-1 leading-relaxed opacity-70">{ed.note}</p>
                     </div>
                   </div>
                 ))}
@@ -287,20 +273,19 @@ export default function CV() {
             {/* WORK EXPERIENCE */}
             <section>
               <SectionHeader>Work Experience</SectionHeader>
-              <div className="flex flex-col gap-5">
+              <div className="flex flex-col gap-6">
                 {cvExperience.map((item) => (
                   <div key={item.role + item.company} className="flex gap-3">
                     <Dot />
                     <div className="flex-1">
-                      <p className="text-[11px] text-black/45">{item.period}</p>
-                      <p className="font-bold text-[13px] text-black mt-0.5">
-                        {item.company},{" "}
-                        <span className="font-normal">{item.role}</span>
-                      </p>
-                      <ul className="mt-1.5 flex flex-col gap-1">
+                      <p className="text-[12px] font-bold" style={{ color: MAROON }}>{item.period}</p>
+                      <p className="font-black text-[15px] mt-0.5" style={{ color: INK }}>{item.role}</p>
+                      <p className="text-[13px] font-bold mt-0.5" style={{ color: MAROON }}>{item.company} · {item.location}</p>
+                      <ul className="mt-2 flex flex-col gap-1.5">
                         {item.points.map((pt) => (
-                          <li key={pt} className="text-[12px] text-black/65 leading-relaxed">
-                            — {pt}
+                          <li key={pt} className="text-[13px] font-semibold leading-relaxed flex items-start gap-2" style={{ color: INK }}>
+                            <span className="mt-2 w-1.5 h-1.5 rounded-full shrink-0" style={{ backgroundColor: MAROON }} />
+                            {pt}
                           </li>
                         ))}
                       </ul>
@@ -313,28 +298,24 @@ export default function CV() {
             {/* PROJECTS */}
             <section>
               <SectionHeader>Projects</SectionHeader>
-              <div className="flex flex-col gap-4">
+              <div className="flex flex-col gap-5">
                 {cvProjects.map((proj) => (
                   <div key={proj.name} className="flex gap-3">
                     <Dot />
                     <div className="flex-1">
                       <div className="flex items-baseline gap-2 flex-wrap">
-                        <p className="font-bold text-[13px] text-black">{proj.name}</p>
-                        <span className="text-[11px] text-black/40">{proj.type}</span>
+                        <p className="font-black text-[15px]" style={{ color: INK }}>{proj.name}</p>
+                        <span className="text-[12px] font-bold" style={{ color: MAROON }}>{proj.type}</span>
                         {proj.url && (
-                          <a
-                            href={proj.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-[11px] flex items-center gap-0.5 hover:underline print:text-black"
-                            style={{ color: RED }}
-                          >
-                            <FiExternalLink size={10} /> {proj.url.replace(/^https?:\/\//, "")}
+                          <a href={proj.url} target="_blank" rel="noopener noreferrer"
+                            className="text-[12px] font-bold flex items-center gap-0.5 hover:underline"
+                            style={{ color: MAROON }}>
+                            <FiExternalLink size={11} /> {proj.url.replace(/^https?:\/\//, "")}
                           </a>
                         )}
                       </div>
-                      <p className="text-[12px] text-black/60 leading-relaxed mt-0.5">{proj.description}</p>
-                      <p className="text-[11px] text-black/35 mt-0.5">{proj.tech.join(" · ")}</p>
+                      <p className="text-[13px] font-semibold leading-relaxed mt-1 opacity-75">{proj.description}</p>
+                      <p className="text-[12px] font-bold mt-1" style={{ color: MAROON }}>{proj.tech.join(" · ")}</p>
                     </div>
                   </div>
                 ))}
@@ -351,13 +332,16 @@ export default function CV() {
                   <button
                     key={cert.id}
                     onClick={() => setActiveCert(cert)}
-                    className="text-left border border-black/10 p-3 flex items-start gap-2 hover:border-black/30 transition-colors"
+                    className="text-left p-3 flex items-start gap-2 transition-colors rounded"
+                    style={{ border: `1.5px solid ${MAROON}30` }}
+                    onMouseEnter={e => e.currentTarget.style.borderColor = MAROON}
+                    onMouseLeave={e => e.currentTarget.style.borderColor = `${MAROON}30`}
                   >
                     <div className="flex-1 min-w-0">
-                      <p className="text-[12px] font-semibold text-black leading-snug line-clamp-2">{cert.name}</p>
-                      <p className="text-[11px] text-black/45 mt-0.5">{cert.issuer} · {cert.date}</p>
+                      <p className="text-[13px] font-black leading-snug line-clamp-2" style={{ color: INK }}>{cert.name}</p>
+                      <p className="text-[12px] font-bold mt-0.5" style={{ color: MAROON }}>{cert.issuer} · {cert.date}</p>
                     </div>
-                    <FiEye size={13} className="text-black/25 shrink-0 mt-0.5" />
+                    <FiEye size={14} className="shrink-0 mt-0.5" style={{ color: MAROON }} />
                   </button>
                 ))}
               </div>
@@ -368,8 +352,8 @@ export default function CV() {
                   <div key={cert.id} className="flex gap-3">
                     <Dot />
                     <div>
-                      <p className="font-semibold text-[12px] text-black">{cert.name}</p>
-                      <p className="text-[11px] text-black/50">{cert.issuer} · {cert.date}</p>
+                      <p className="font-black text-[13px]" style={{ color: INK }}>{cert.name}</p>
+                      <p className="text-[12px] font-bold" style={{ color: MAROON }}>{cert.issuer} · {cert.date}</p>
                     </div>
                   </div>
                 ))}
@@ -379,13 +363,13 @@ export default function CV() {
             {/* HONOURS & AWARDS */}
             <section>
               <SectionHeader>Honours &amp; Awards</SectionHeader>
-              <div className="flex flex-col gap-4">
+              <div className="flex flex-col gap-5">
                 {cvAchievements.map((ach) => (
                   <div key={ach.title} className="flex gap-3">
                     <Dot />
                     <div>
-                      <p className="font-bold text-[13px] text-black">{ach.title}</p>
-                      <p className="text-[12px] text-black/55 leading-relaxed mt-0.5">{ach.desc}</p>
+                      <p className="font-black text-[15px]" style={{ color: INK }}>{ach.title}</p>
+                      <p className="text-[13px] font-semibold leading-relaxed mt-0.5 opacity-75">{ach.desc}</p>
                     </div>
                   </div>
                 ))}
